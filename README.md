@@ -1,10 +1,13 @@
 ### 微信报修小程序V3.1.0(近期维护)
-
-
-###  **介绍** 
+扫码体验
 ![小程序码](https://s1.ax1x.com/2022/03/25/qYgvxs.jpg)
 
+###  **介绍** 
+
 报修助手小程序，适用于学校机房、公司设备，简单云开发，支持多管理人员、消息推送、维修措施反馈，导出报表等功能，满足你的日常需求。
+
+### 界面展示
+
 
 ### 软件架构
 
@@ -75,22 +78,5 @@ wx.cloud.init({
 
 ### 特别鸣谢
 
-
+百晓
 aYuan
-
-[Demo演示](http://)
-
-![小程序码](https://images.gitee.com/uploads/images/2021/1006/195242_14923314_6550174.png "屏幕截图.png")
-
-### 界面截图
-
-
-![首页](https://images.gitee.com/uploads/images/2021/1006/195256_c24dacdb_6550174.png "屏幕截图.png")
-
-![报修页面](https://images.gitee.com/uploads/images/2021/1006/195307_41ceaed2_6550174.png "屏幕截图.png")
-
-![报修未处理页面](https://images.gitee.com/uploads/images/2021/1006/195324_fe3fb818_6550174.png "屏幕截图.png")
-
-![报修已处理界面](https://images.gitee.com/uploads/images/2021/1006/195334_b32523df_6550174.png "屏幕截图.png")
-
-![个人中心](https://images.gitee.com/uploads/images/2021/1006/195344_a18f5a2a_6550174.png "屏幕截图.png")
