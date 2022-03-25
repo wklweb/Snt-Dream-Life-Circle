@@ -18,6 +18,7 @@
 ### 搭建条件
 
 1、企业（公司、个独、个体工商户等）资质小程序 （个人资质不行！！）
+
 2、可以开通云开发
 
 ### 安装教程
@@ -37,24 +38,17 @@ wx.cloud.init({
 })
 ```
 
-```
-/* 跳转管理页 */
-  toAdmin() {
-    if (this.data.isAdmin) {
-      wx.requestSubscribeMessage({
-        tmplIds: ['订阅消息ID'], //在微信公众平台中获取
-      })
-```
+2.上传cloudfunctions目录下的云函数  **login，applyNotice, handleNotice , sendEmail,getConfig,pay,getPhoneNumber**  。注意上传时选择（ 上传并部署，不上传node_modules ）。
 
-2.上传cloudfunctions目录下的云函数  **login，applyNotice, handleNotice , sendEmail**  。注意上传时选择（ 上传并部署，不上传node_modules ）。
+ **步骤二：开通内容管理CMS，并导入内容模型** 
 
- **步骤二：导入数据库** 
+打开云开发控制台，**点击更多--内容管理--开通内容管理CMS**
 
-打开云开发控制台，创建 **c_apply，c_role，c_share** 集合，然后找到源码databases目录下的数据库文件，分别导入。
+然后找到源码databases目录下的内容模型文件导入，然后填入数据即可
 
  **步骤三：添加权限** 
 
-将c_apply数据库自定义权限为自定义权限
+将所有数据库自定义权限为自定义权限
 
 ```
 {
@@ -70,13 +64,11 @@ wx.cloud.init({
 
 ### 使用说明
 
-使用前需要给自己添加管理权限，管理权限这样添加↓ 安装部署完成后，编译程序，在个人信息页面点击你的昵称可以复制你的openid，打开云控制台c_role集合，找到openid字段替换为你的openid。
+使用前需要给自己添加管理权限，管理权限这样添加↓ 安装部署完成后，编译程序，在个人信息页面点击你的昵称可以复制你的openid，打开内容管理CMS，在管理员们列表中添加自己，在到openid字段替换为你的openid。
 
 ![输入图片说明](https://images.gitee.com/uploads/images/2021/1006/195046_99298f40_6550174.png "屏幕截图.png")
 
 ![输入图片说明](https://images.gitee.com/uploads/images/2021/1006/195058_4ff5daca_6550174.png "屏幕截图.png")
-
-没有做内容管理CMS，你们自己做就行，非常简单，就是开通后把数据库字段比着输一遍即可自动识别
 
 ### 特别鸣谢
 
