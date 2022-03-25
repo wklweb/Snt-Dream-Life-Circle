@@ -13,51 +13,43 @@ Page({
     userroot:false,
     isAdmin:false,
     openid:'',
-    phone:''
+    phone:'',
+    userinfo:{},
+    kefuPhone:""
   },
   about(){
     wx.navigateTo({
       url: './about/about',
     })
    },
-   
+   getData(){
+     let userinfo = wx.getStorageSync('userInfo');
+     this.setData({
+      userinfo
+     })
+
+     //获取系统配置中的电话
+     wx.cloud.callFunction({
+      name:'getConfig'
+    }).then(res=>{
+      // console.log(res.result.data[0].kefu_phone)
+      this.setData({
+        kefuPhone:res.result.data[0].kefu_phone
+      })
+    })
+   },
   /**
    * 生命周期函数--监听页面加载
    */
   onLoad: function(options) {
     this.getOpenid()
+    this.getData();
   },
-  bindGetUserInfo: function(e) {
-    this.onLoad()
-  },
+  // bindGetUserInfo: function(e) {
+  //   this.onLoad()
+  // },
   getOpenid: function() {
-    wx.getSetting({
-      success(res) {
-        if (res.authSetting['scope.userInfo']) {
-          wx.getUserInfo({
-            success: function(res) {
-              that.setData({
-                login: true
-              })
-              wx.setStorage({
-                key: 'login',
-                data: true,
-              })
-              // console.log("个人信息", res.userInfo)
-              wx.setStorage({
-                key: 'userInfo',
-                data: res.userInfo,
-              })
-            }
-          })
-        } else {
-          wx.setStorage({
-            key: 'login',
-            data: false,
-          })
-        }
-      }
-    })
+    
     let that = this;
     // wx.cloud.callFunction({
     //   name: 'login',
@@ -111,7 +103,12 @@ Page({
       }
     })
   },
-
+  //进入登录页面
+  gologin:function(){
+    wx.navigateTo({
+      url: '/pages/login/login',
+    })
+  },
     /**
    * 进入个人信息
    */
@@ -120,6 +117,12 @@ Page({
       url: './info/info',
     })
   },
+  goGiveMoney:function(){
+    wx.navigateTo({
+      url: './givemoney/givemoney',
+    })
+  },
+  
   /** 进入我的报修 */
   gotoMyrepair:function(){
       wx.navigateTo({
@@ -135,7 +138,7 @@ Page({
   //电话客服
   makePhone() {
     wx.makePhoneCall({
-      phoneNumber: "18754026672",
+      phoneNumber: this.data.kefuPhone,
     })
   },
   /* 跳转管理页 */
@@ -146,6 +149,23 @@ Page({
       })
       wx.navigateTo({
         url: '../admin/admin'
+      })
+    } else {
+      console.log(this.data.isAdmin+"");
+      wx.showModal({
+        cancelColor: 'cancelColor',
+        title:"招兵买马",
+        content:"想要成为管理员吗？进入大自委网络部吧！",
+        showCancel:false
+      })
+    }
+  },
+
+  //跳转生成报表
+  toexportEmail() {
+    if (this.data.isAdmin) {
+      wx.navigateTo({
+        url: './exportExcel/exportExcel'
       })
     } else {
       console.log(this.data.isAdmin+"");
@@ -271,16 +291,25 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function() {
-     // this.userRoot();
-      let name = wx.getStorageSync("realName");
-      let phone = wx.getStorageSync("realPhone");
-      if((name == null || name == '') || (phone == null || phone == '')){
+
+    let userinfo = wx.getStorageSync('userInfo');
+
+      if(userinfo.avatarUrl == "" || (userinfo.nickName == "" || userinfo.nickName == "微信用户") || (userinfo.phone == "" || userinfo.phone == undefined)){
+        this.gologin(); 
+      }else{
+        let name = wx.getStorageSync("realName");
+        let phone = wx.getStorageSync("realPhone");
+        if((name == null || name == '') || (phone == null || phone == '')){
         this.gotoInfoPage();
         wx.showModal({
           title:'温馨提示',
           content: '请补全您的姓名和手机号，以便于以后的报修',
+          showCancel:false
         })
       }
+      }
+
+      
 
       var self = this
       const updateManager = wx.getUpdateManager()

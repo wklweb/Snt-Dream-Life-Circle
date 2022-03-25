@@ -17,13 +17,33 @@ Page({
       status: '已处理'
     }],
     floorList: floor,
-    applyData: []
+    applyData: [],
+    id:"",
+    index:"",
+    nowOrderData:"",
+    adminTallText:"",
+    configData:""
   },
-
+  getConfigData(){
+    wx.cloud.callFunction({
+      name:'getConfig'
+    }).then(res=>{
+      console.log(res.result.data[0])
+      this.setData({
+        configData:res.result.data[0]
+      })
+    })
+  },
   onLoad: function () {
     this.getApplyData();
+    this.getConfigData();
   },
 
+  setadminTallText(e){
+    this.setData({
+      adminTallText: e.detail.value
+    })
+  },
   /* 触底刷新 */
   onReachBottom: function() {
     !this.data.isEndOfList && this.getApplyData();
@@ -93,41 +113,71 @@ Page({
     })
   },
 
+  showModal(e) {
+    const { id, index } = e.currentTarget.dataset;
+    console.log(id,index)
+    this.setData({
+      id:id,
+      index:index,
+      nowOrderData:this.data.applyData[index],
+      modalName: e.currentTarget.dataset.target
+    })
+    
+  },
+  hideModal(e) {
+    this.setData({
+      modalName: null
+    })
+  },
+
   /* 更新申请状态 */
   updateApplyStatus(e) {
-    const { id, index } = e.currentTarget.dataset;
-    wx.showModal({
-      title: '温馨提示',
-      content: '确认此申报数据？',
-      success: (res) => {
-        console.log(res);
-        if(res.confirm) {
-          this.setData({
-            applyDataItem: this.data.applyData[index]
-          })
-          wx.showLoading({
-            title: '处理中...',
-            mask: true
-          })
-          db.collection('c_apply').where({_id: id}).update({
-            data: {
-              status: '已处理'
-            }
-          }).then(res => {
+    console.log(this.data.adminTallText)
+    if(this.data.adminTallText != "" && this.data.adminTallText.length > 0){
+      wx.showModal({
+        title: '温馨提示',
+        content: '确认此申报数据？',
+        success: (res) => {
+          if(res.confirm) {
             this.setData({
-              applyData: []
+              applyDataItem: this.data.applyData[this.data.index]
             })
-            this.getApplyData();
-            wx.hideLoading();
-            wx.showToast({
-              title: '处理成功',
-              duration: 500
+            wx.showLoading({
+              title: '处理中...',
+              mask: true
             })
-            this.sendHandleNotice();
-          })
+
+            let name = wx.getStorageSync('realName');
+            let phone = wx.getStorageSync('realPhone');
+            db.collection('c_apply').where({_id: this.data.id}).update({
+              data: {
+                status: '已处理',
+                admin_name:name,
+                admin_phone:phone,
+                admin_tallText:this.data.adminTallText
+              }
+            }).then(res => {
+              this.setData({
+                applyData: []
+              })
+              this.getApplyData();
+              wx.hideLoading();
+              wx.showToast({
+                title: '处理成功',
+                duration: 500
+              })
+              this.hideModal();
+              this.sendHandleNotice();
+            })
+          }
         }
-      }
-    })
+      })
+    }else{
+      wx.showToast({
+        title: '维修措施不能为空!',
+        icon:"none"
+      })
+    }
   },
 
   /* 删除申报数据 */
@@ -160,7 +210,8 @@ Page({
 
   /* 发送处理通知 */
   sendHandleNotice(e) {
-    console.log(this.data.applyDataItem._openid);
+    // console.log(this.data.applyDataItem._openid);
+    console.log(this.data.configData.handle_notice)
     wx.cloud.callFunction({
       name: 'handleNotice',
       data: {
@@ -169,8 +220,8 @@ Page({
         phone: wx.getStorageSync('admin').phone,
         status: '已处理',
         // remarks: '祝您生活愉快!',
-        openid: this.data.applyDataItem._openid,
-        templateId: 'yT-oyIq2AUQRVeyic3rFGkubqcOVx1BWG8DzW65SETI'
+        // openid: this.data.appyT-oyIq2AUQRVeyic3rFGkubqcOVx1BWG8DzW65SETIlyDataItem._openid,
+        templateId: this.data.configData.handle_notice
       }
     }).then(res => {
       console.log(res);

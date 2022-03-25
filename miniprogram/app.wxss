@@ -1,4 +1,6 @@
 @import './styles/color.wxss';
+@import "colorui/main.wxss";
+@import "colorui/icon.wxss";
 
 page {
   font-size: 32rpx;

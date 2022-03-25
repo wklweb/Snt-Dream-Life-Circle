@@ -5,28 +5,24 @@
   <image class="bg_ware" src="https://ftp.bmp.ovh/imgs/2019/12/83388a096d28fab7.gif"></image>
   <view class="header-top">
     <view class="info">
-    <view class="touxiang" wx:if="{{login}}">
-      <open-data type="userAvatarUrl"></open-data>
+    <view class="touxiang">
+      <image  class="touxiang mine_img" src="{{userinfo.avatarUrl}}"></image>
     </view>
-    <image class="touxiang mine_img" src="/images/unlogin.png" wx:else></image>
-    <view class="name" wx:if="{{login}}" >
-      <open-data type="userNickName" default-text="昵称" class="usernameText" ></open-data>
-      <open-data type="userGender" lang="zh_CN" class="usergenderText"></open-data>
-      
-      <!-- <view class="UpLoginTime">
-        <text>上次登录时间:1天前</text>
-      </view> -->
+   
+    <view class="name">
+      {{userinfo.nickName}}
     </view>
-    <view wx:else>
+    <!-- <view wx:else>
       <button wx:if="{{canIUse&&!login}}" open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">登录</button>
       <view wx:else>请升级微信版本</view>
-    </view>
+    </view> -->
     <view class="header-top-biaoqian" >
       <text wx:if="{{userroot}}">超级管理员</text>
       <text wx:else>普通用户</text>
     </view>
   </view>
   </view>
+  
 </view>
 
 <!-- 列表部分 -->
@@ -46,6 +42,13 @@
       </view>
       <image class='imgs' src='/images/RightArrow.png'></image>
     </view>
+    <view class='service li' bindtap='goGiveMoney'>
+      <view class='text'>
+        <image class='img' src='/images/dashang.png'></image>
+        <text>打赏支持</text>
+      </view>
+      <image class='imgs' src='/images/RightArrow.png'></image>
+    </view>
     
   </view>
 
@@ -54,6 +57,13 @@
         <view class='text'>
           <image class='img' src='/images/admin_setting.png'></image>
           <text>管理员核查</text>
+        </view>
+        <image class='imgs' src='/images/RightArrow.png'></image>
+    </view>
+    <view class='service li' bindtap='toexportEmail'>
+        <view class='text'>
+          <image class='img' src='/images/baobiao.png'></image>
+          <text>生成报表</text>
         </view>
         <image class='imgs' src='/images/RightArrow.png'></image>
     </view>

@@ -11,9 +11,19 @@ Page({
     levelIcon: icon.ordinary,
     pickerList: ['106', '204', '203', '202', '201'],
     realName:"",
-    realPhone:""
+    realPhone:"",
+    configData:""
   },
-
+  getConfigData(){
+    wx.cloud.callFunction({
+      name:'getConfig'
+    }).then(res=>{
+      console.log(res.result.data[0])
+      this.setData({
+        configData:res.result.data[0]
+      })
+    })
+  },
   onLoad: function(opstion) {
     const{
       id
@@ -32,19 +42,23 @@ Page({
       })
     }
 
-
+    this.getConfigData();
   },
   onShow:function(){
     var ssname = wx.getStorageSync("realName");
-    var ssphone = wx.getStorageSync("realPhone");
-    if((ssname != null || ssname != "") && (ssphone != null || ssphone != "")){
+    let userinfo = wx.getStorageSync('userInfo');
+
+    this.setData({
+      userinfo
+    })
+
+    if(ssname != null || ssname != ""){
       this.setData({
         realName:ssname,
-        realPhone:ssphone
+        realPhone:userinfo.phone
       })
     }
   },
-
   /* 申报人 */
   setName(e) {
     this.setData({
@@ -69,7 +83,7 @@ Page({
   /* 联系电话 */
   setPhone(e) {
     this.setData({
-      realPhone: e.detail.value
+      realPhone: this.data.userinfo.phone
     })
   },
 
@@ -113,7 +127,7 @@ Page({
   /* 提交申报表 */
   inApplyData() {
     wx.requestSubscribeMessage({
-      tmplIds: ['4I4h0-ctfJ12LGBQAqWDJMzc4YKVchUuKJGbeImwtEE'],
+      tmplIds: [this.data.configData.handle_notice],
       success:(result) =>{
         if(this.validate()) {
           wx.showLoading({
@@ -131,6 +145,7 @@ Page({
                 levelIcon: this.data.levelIcon,
                 status: '未处理',
                 createTime: moment('YYYY-MM-DD hh:mm:ss'),
+                timestamp:Date.parse(new Date())
               }
             }).then(res => {
               wx.hideLoading();
@@ -183,7 +198,7 @@ Page({
         desc: this.data.desc,//this.data.desc.substr(0, 16) + '...'
         phone: phone,
         createTime: moment('YYYY-MM-DD hh:mm:ss'),
-        templateId: '4I4h0-ctfJ12LGBQAqWDJMzc4YKVchUuKJGbeImwtEE',
+        templateId: this.data.configData.handle_notice,
         openid: wx.getStorageSync('admin').openid
       }
     }).then(res => {

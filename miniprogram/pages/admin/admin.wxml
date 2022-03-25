@@ -23,11 +23,35 @@
 			</view>
 		</view>
 		<view class="item-footer">
-			<text data-id="{{item._id}}" bindtap="deleteApplyData"style="border: 1px solid red;padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;color:red;">删除工单</text>
-			<text class="confirm-text-btn" data-id="{{item._id}}" data-index="{{index}}" wx:if="{{item.status === '未处理'}}"bindtap="updateApplyStatus" style="color: rgb(31, 134, 0);border: 1px solid rgb(31, 134, 0);padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;">确认处理</text>
-			<text data-id="{{item._id}}" bindtap="navDetail"style="border: 1px solid #1989FA;padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;">查看详情</text>
+			<text data-id="{{item._id}}" bindtap="deleteApplyData" style="border: 1px solid red;padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;color:red;">删除工单</text>
+			<text class="confirm-text-btn" data-id="{{item._id}}" data-index="{{index}}" wx:if="{{item.status === '未处理'}}" bindtap="showModal" data-target="DialogModal1" style="color: rgb(31, 134, 0);border: 1px solid rgb(31, 134, 0);padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;">确认处理</text>
+			<text data-id="{{item._id}}" bindtap="navDetail" style="border: 1px solid #1989FA;padding:5rpx 10rpx 5rpx 10rpx;border-radius: 15rpx;">查看详情</text>
 			<!-- <text class="delete-text-btn" data-id="{{item._id}}" wx:if="{{item.status === '已处理'}}" bindtap="deleteApplyData">删除</text> -->
 		</view>
 
+		<view class="cu-modal {{modalName=='DialogModal1'?'show':''}}">
+			<view class="cu-dialog">
+				<view class="cu-bar bg-white justify-end">
+					<view class="content">维修反馈</view>
+					<view class="action" bindtap="hideModal">
+						<text class="cuIcon-close text-red"></text>
+					</view>
+				</view>
+				<view class="padding-xl">
+					<view style="margin-bottom: 20rpx;font-weight: bold;">
+						<text>机器：</text>
+						<text style="color: rgb(0, 102, 255);">{{nowOrderData.floor}}机房{{nowOrderData.dorm}}机器</text>
+					</view>
+					<textarea name="" id="" cols="30" rows="10" placeholder="简单描述一下你是怎么修好的(用户不可见，仅供存档使用)" class="weixiuText" bindinput="setadminTallText"></textarea>
+				</view>
+				<view class="cu-bar bg-white justify-end">
+					<view class="action">
+						<button class="cu-btn line-green text-green" bindtap="hideModal">取消</button>
+						<button class="cu-btn bg-green margin-left" bindtap="updateApplyStatus">确定</button>
+
+					</view>
+				</view>
+			</view>
+		</view>
 	</view>
 </block>

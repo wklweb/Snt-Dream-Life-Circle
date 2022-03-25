@@ -9,6 +9,7 @@
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
+		"nodemailer": "^6.7.2",
 		"wx-server-sdk": "~2.4.0"
 	}
 }

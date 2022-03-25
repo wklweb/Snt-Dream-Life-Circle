@@ -13,10 +13,11 @@
     "miniprogram": {
       "list": [
         {
-          "id": -1,
-          "name": "db guide",
-          "pathName": "pages/databaseGuide/databaseGuide",
-          "query": ""
+          "name": "我的信息",
+          "pathName": "pages/mine/info/info",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
         },
         {
           "name": "报修申报",
@@ -37,10 +38,32 @@
           "scene": null
         },
         {
-          "name": "申报详情",
-          "pathName": "pages/detail/detail",
-          "query": "id=b00064a760fbe86d29f2412c3a5b0747",
+          "name": "管理员审核",
+          "pathName": "pages/admin/admin",
+          "query": "",
+          "launchMode": "default",
           "scene": null
+        },
+        {
+          "name": "个人中心",
+          "pathName": "pages/mine/mine",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "关于我们",
+          "pathName": "pages/mine/about/about",
+          "query": "",
+          "launchMode": "default",
+          "scene": null
+        },
+        {
+          "name": "生成报表",
+          "pathName": "pages/mine/exportExcel/exportExcel",
+          "query": "",
+          "scene": null,
+          "launchMode": "default"
         }
       ]
     }

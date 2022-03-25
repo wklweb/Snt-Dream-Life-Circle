@@ -59,7 +59,7 @@
 			</view>
 			<view wx:else>
 				<text class="apply-item-title">联系电话：</text>
-				<text class="apply-item-data" bindtap="hiring">管理员可见</text>
+				<text class="apply-item-data" bindtap="hiring">管理员点击可见</text>
 			</view>
 		</view>
 	</view>

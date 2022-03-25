@@ -30,11 +30,11 @@ Page({
     db.collection('c_apply').where({
       _id: id
     }).get().then(res => {
-      // console.log(res.data[0]._openid);
+      console.log(res.data[0]);
       this.setData({
         data: res.data[0],
         inorderopenid:res.data[0]._openid,
-      })
+      }) 
     }).catch(err => {
       console.log(err)
     })
@@ -62,10 +62,21 @@ Page({
   //   })
   // },
   hiring:function(){
-    wx.showModal({
-      title:"招兵买马",
-      content:"想成为管理员吗？进入大自委网络部吧！",
-      showCancel:false
+    let openid = wx.getStorageSync('openid');
+    console.log(openid)
+    db.collection('c_role').where({openid:openid}).get().then(res=>{
+      if(res.data.length >= 1){
+        this.setData({
+          admin:true
+        })
+      }else{
+        wx.showModal({
+          cancelColor: 'cancelColor',
+          title:"招兵买马",
+          content:"想要成为管理员吗？进入大自委网络部吧！",
+          showCancel:false
+        })
+      }
     })
   },
   /* 获取用户的openid */

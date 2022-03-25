@@ -1,0 +1,26 @@
+<view class="maxview">
+  <view class="userinfo">
+    <view class="userlogo">
+      <image src="{{userinfo.avatarUrl}}" style="width: 150rpx;height: 150rpx;"></image>
+    </view>
+    <view class="username">
+      {{userinfo.nickName}}
+    </view>
+    <view class="usertext">机房报修尊贵的用户</view>
+  </view>
+
+  <view class="giveMoneyArea">
+    <view class="give_money_text">打赏金额</view>
+    <view class="input_logo">
+      <image src="/images/money.png"></image>
+    </view>
+    <input type="number" value="{{principal_money}}" class="give_money_input"/>
+  </view>
+  <view class='panel-around'>
+      <view wx:for="{{kdtype}}" class='{{index == flag ? "fgh2":"fgh"}}' data-index='{{index}}' bindtap='change'>{{item.la}}</view>
+  </view>
+</view>
+<view class="giveyou">
+    <button bindtap="goPay">赏给你了</button>
+</view>
+

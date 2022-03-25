@@ -5,9 +5,25 @@ Page({
    * 页面的初始数据
    */
   data: {
-
+    configData:{}
   },
- 
+  getConfigData(){
+    wx.cloud.callFunction({
+      name:'getConfig'
+    }).then(res=>{
+      console.log(res.result.data[0])
+      this.setData({
+        configData:res.result.data[0]
+      })
+    })
+  },
+  sendDuanxin(){
+    wx.cloud.callFunction({
+      name:'shortMeg'
+    }).then(res=>{
+      console.log(res)
+    })
+  },
    /* 一键复制 */
    callApplyWechat() {
     wx.setClipboardData({
@@ -39,7 +55,7 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
-
+    this.getConfigData();
   },
 
   /**

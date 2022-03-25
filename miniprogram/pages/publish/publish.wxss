@@ -44,6 +44,7 @@ input, textarea {
 }
 .iteminput{
   width: 60%;
+  height: 60rpx;
   float: right;
   text-align: right;
 }
@@ -55,10 +56,12 @@ input, textarea {
 }
 .picker-input{
   width: 30%;
+  height: 60rpx;
   float: left;
 }
 .compNumber{
   width: 30%;
+  height: 60rpx;
   float: left;
   text-align: right;
 }

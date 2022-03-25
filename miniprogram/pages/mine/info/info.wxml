@@ -6,21 +6,20 @@
   <view class='info_li' bindtap='changeAvatar'>
     <view class='info_prefix_text'>头像</view>
     <view class='touxiang-img'>
-      <open-data type="userAvatarUrl"></open-data>  <!--mode='aspectFill'-->
+     <image src="{{userInfo.avatarUrl}}" style="width: 120rpx;height: 120rpx;border-radius: 50%;"></image>
      
     </view>
   </view>
   <view class='info_li2' bindtap="callApplOpenid">
     <view class='info_prefix_text info_left'>昵称</view>
     <view class='info_right'>
-      <!-- <input name="nick_name" class='text-right' placeholder="请填写昵称(必填)" value='{{userNickName}}'></input> -->
-      <open-data type="userNickName" class='userInfoName'></open-data>
+      <input name="nick_name" class='text-right' disabled="disabled" value='{{userInfo.nickName}}'></input>
     </view>
   </view>
   <view class='info_li2'>
     <view class='info_prefix_text info_left'>性别</view>
     <view class='info_right'>
-      <open-data type="userGender" lang="zh_CN" default-text="未知" class='userInfoName'></open-data>
+      <input name="sex" class='text-right' disabled="disabled" value='未知生命体'></input>
     </view>
   </view>
   <view class='info_li2'>
@@ -32,23 +31,13 @@
   <view class='info_li2'>
     <view class='info_prefix_text info_left'>手机号</view>
     <view class='info_right'>
-      <input name="realPhone" class='text-right' maxlength="11" placeholder="请填写11位手机号(必填)" value='{{realPhone}}'></input>
+      <input name="realPhone" class='text-right' disabled="disabled" maxlength="11" placeholder="请填写11位手机号(必填)" value='{{userInfo.phone}}'></input>
     </view>
   </view>
-  
-  <!-- <view class='info_li2' bindtap="callApplOpenid">
-    <view class='info_prefix_text info_left'>openid</view>
-    <view class='info_right'>
-      <input class='text-right' style="margin-left: -70rpx;" disabled="disabled" value='{{openid}}'></input>
-    </view>
-  </view> -->
 </view>
 
 <view class='submit_button'>
   <button class='btns' form-type='submit'>保存修改</button>
+  <button class='btns' bindtap="goindex">下次一定</button>
 </view>
 </form>
-
-<!-- <view class="copyOpenid">
-  <text>复制openid</text>
-</view> -->

@@ -1,5 +1,5 @@
 <view id="maxView">
-	<image src="/images/index_topimage.png" class="topimage"></image>
+	<image src="https://s1.ax1x.com/2022/03/15/bvUvM4.gif" class="topimage"></image>
 	<view class="addOrdersBtn" bindtap="toPublish">
 		<image src="/images/report.png" class="addlogo"></image>
 		我要报修
@@ -23,7 +23,13 @@
 	</view>
 
 	<view class="orderslist">
-		<view class="orderlist_title">最近工单</view>
+		<view class="cu-bar bg-white">
+    <view class="action">
+      <text class="cuIcon-titles text-blue"></text>
+      <text class="text-xl text-bold">最近未处理报修</text>
+    </view>
+  </view>
+		<!-- <view class="orderlist_title">最近未处理报修</view> -->
 		<view style="background-color: #fff;">
 			<block wx:for="{{applyData}}" wx:key="applyData">
 				<view class="card-item">
@@ -58,10 +64,10 @@
 		</view>
 	</view>
 
- <!-- 分享按钮 -->
+ <!-- 提交工单按钮 -->
  <view class="fenxiang" >
   <button class="button-row" id="ContactusBtn" bindtap="ContactusBtn" type="primary" class="contactusBtn">
-    <image src="../../images/ContactusBtn.png" class="icon-50" style="margin:15rpx -20rpx"></image>
+    <image src="/images/ContactusBtn.png"  style="margin:15rpx -20rpx;"></image>
   </button>
 </view>
 

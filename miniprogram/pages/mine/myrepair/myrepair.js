@@ -170,8 +170,8 @@ Page({
     })
   },
   escUp(){
-    wx.reLaunch({
-      url: '../mine',
+    wx.switchTab({
+      url: '/pages/index/index',
     })
   },
   goToPubish(){

@@ -11,7 +11,8 @@ Page({
 			// texts: "至少需要15个字",
    		min: 15,//最少字数
     	max: 500, //最多字数
-    	currentWordNumber:0 
+			currentWordNumber:0,
+			kefuPhone:""
 	},
 	shopname:function(e){
 		this.data.shopname = e.detail.value;
@@ -106,11 +107,21 @@ Page({
 
     // console.log(this.data)
 	},
-	
+	getConfigData(){
+		//获取系统配置中的电话
+		wx.cloud.callFunction({
+			name:'getConfig'
+		}).then(res=>{
+			// console.log(res.result.data[0].kefu_phone)
+			this.setData({
+				kefuPhone:res.result.data[0].kefu_phone
+			})
+		})
+	},
 	//电话联系
 	makePhone(){
 		wx.makePhoneCall({
-			phoneNumber: '18754026672',
+			phoneNumber: this.data.kefuPhone,
 		})
 	},
 	/**
@@ -131,7 +142,7 @@ Page({
 	 * 生命周期函数--监听页面显示
 	 */
 	onShow: function () {
-		
+		this.getConfigData()
 	},
 	/**
 	 * 生命周期函数--监听页面隐藏

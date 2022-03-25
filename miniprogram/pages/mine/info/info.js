@@ -10,7 +10,14 @@ Page({
     temp:false,
     realName:"",
     realPhone:"",
-    openid:""
+    openid:"",
+    userInfo:{}
+  },
+  getData(){
+    let userInfo = wx.getStorageSync('userInfo');
+    this.setData({
+      userInfo
+    })
   },
   formSubmit(e){
     // wx.showLoading({
@@ -53,6 +60,7 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+   this.getData();
    
   },
   onShow:function(){
@@ -85,5 +93,20 @@ Page({
       data: this.data.openid,
     })
   },
+  //下次一定按钮
+  goindex(){
+    wx.showModal({
+      cancelColor: 'cancelColor',
+      title:"阿鑫提示",
+      content:"不补全个人信息，无法使用个人中心页面的功能哦~",
+      success(res){
+        if(res.confirm){
+          wx.reLaunch({
+            url: '../../index/index',
+          }) 
+        }
+      }
+    })
+  }
 
 })

@@ -20,30 +20,21 @@ Page({
     floorList: floor,
     applyData: [],
     idList:'',
-    loginOpenid:''
+    loginOpenid:'',
+    configData:{}
   },
 
   onLoad: function (options) {
     this.getOpenid();
     this.onShareMessage();
     this.getApplyData();
-
-    // if (wx.createInterstitialAd) {
-    //   interstitialAd = wx.createInterstitialAd({
-    //     adUnitId: 'adunit-40082f65d4929d84'
-    //   })
-    //   interstitialAd.onLoad(() => {})
-    //   interstitialAd.onError((err) => {})
-    //   interstitialAd.onClose(() => {})
-    // }
-    
   },
-
+  
   onShareAppMessage: function () {
     return {
-      title: this.data.shareData.title,
-      path: this.data.shareData.path,
-      imageUrl: this.data.shareData.imageUrl,
+      title: this.data.configData.title,
+      path: this.data.configData.path,
+      imageUrl: this.data.configData.imageUrl,
       success: res => {
         console.log(res)
       },
@@ -195,9 +186,11 @@ Page({
 
   /* 获取分享数据 */
   onShareMessage() {
-    db.collection('c_share').get().then(res => {
+    wx.cloud.callFunction({
+      name:'getConfig'
+    }).then(res=>{
       this.setData({
-        shareData: res.data[0]
+        configData:res.result.data[0]
       })
     })
   },
