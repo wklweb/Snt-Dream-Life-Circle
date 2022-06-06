@@ -6,7 +6,8 @@
 ![小程序码](https://s1.ax1x.com/2022/03/25/qYgvxs.jpg)
 
  **体验版小程序（已更新至3.5.0）**
-![输入图片说明](https://mp.weixin.qq.com/wxopen/basicprofile?action=get_qrcode&type=1&openid=o6evg4s62KVphvS_Ij2ubhZhjf_Q&use_path=1&path=pages%2Findex%2Findex&random=0.806629287107878&token=1091966355&lang=zh_CN)
+![输入图片说明](https://s3.bmp.ovh/imgs/2022/06/06/1f88ad67a39ba845.png)
+
 ###  **功能介绍** 
 
 报修助手小程序，适用于学校机房、公司设备以及其他团队后勤部，系统为简单云开发，不需要服务器域名即可部署<br/>
