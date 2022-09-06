@@ -1,5 +1,0 @@
-.text{
-  text-align: center;
-  font-size: 25rpx;
-  color: rgb(126, 126, 126);
-}
