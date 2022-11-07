@@ -1,0 +1,32 @@
+<view class="header">
+    <view class="logo_view"> 
+      <image src="/images/logo.png" class="logo"/>
+    </view>
+    <view class="font-text">{{configData.systemname}} {{configData.version}}</view>
+</view>
+
+<view class="center">
+  {{configData.aboutText}}
+</view>
+
+<view class="center team">
+  <view class="team_title">开发团队</view>
+  <view>开发者：程序员阿鑫</view>
+  <view bindtap="callApplyWechat" style="color: rgb(2, 108, 207);">微信:{{configData.kefu_wechat}}</view>
+  <view bindtap="makePhone"  style="color: rgb(2, 108, 207);">联系方式：{{configData.kefu_phone}}</view>
+  <view class="team_title">特别鸣谢</view>
+  <view>百晓</view>
+  <view>叶志远（网名）</view>
+  <!-- <button bindtap="sendDuanxin">调用</button> -->
+</view>
+
+<view class="bottom">
+  <text>
+    程序员阿鑫博客
+    http://www.cxyax.com
+  </text>
+
+  <image src="/images/cxyax.png" class="ma"></image>
+</view>
+
+<!-- <button bindtap="send">发送</button> -->
