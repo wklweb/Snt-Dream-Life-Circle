@@ -1,6 +1,8 @@
 // 云函数入口文件
 const cloud = require('wx-server-sdk')
-cloud.init()
+cloud.init({
+  env: cloud.DYNAMIC_CURRENT_ENV
+}) 
 
 // 云函数入口函数
 exports.main = async (event, context) => {
@@ -21,8 +23,8 @@ var config = {
   host: 'smtp.qq.com', //网易163邮箱 smtp.163.com
   port: 465, //网易邮箱端口 25
   auth: {
-    user: '2671468157@qq.com', //邮箱账号
-    pass: 'wrnmsthxxhsldigd' //邮箱的授权码
+    user: '26******57@qq.com', //邮箱账号
+    pass: 'ec**********adc' //邮箱的授权码
   }
 };
 // 创建一个SMTP客户端对象
@@ -36,11 +38,11 @@ exports.main = async (event, context) => {
   if (event.sendType == 1) {
     mail = {
       // 发件人
-      from: '2671468157 <2671468157@qq.com>',
+      from: '26******57 <26******57@qq.com>',
       // 主题
       subject: '[报修小程序来信]收到来自“' + event.shop_name + '”的宝贵意见/建议。',
       // 收件人(尽量管理员邮箱)
-      to: '2671468157@qq.com',
+      to: '26******57@qq.com',
       // 邮件内容，text或者html格式
       // text: '该：'+event.shop_name+'先生/女士 电话为：'+event.shop_phone+'  他宝贵的意见/建议：'+event.shop_data +'  请及时与该群众联系！', //可以是链接，也可以是验证码
 
@@ -170,7 +172,7 @@ exports.main = async (event, context) => {
   if (event.sendType == 2) {
     mail = {
       // 发件人
-      from: '2671468157 <2671468157@qq.com>',
+      from: '26******57 <26******57@qq.com>',
       // 主题
       subject: '[工单提醒]收到来自“' + event.name + '”的报修工单。',
       // 收件人
@@ -192,7 +194,7 @@ exports.main = async (event, context) => {
   if (event.sendType == 3) {
     mail = {
       // 发件人
-      from: '2671468157 <2671468157@qq.com>',
+      from: '26******57 <26******57@qq.com>',
       // 主题
       subject: '[接单提醒]您上报的工单已被工程师接单了。',
       // 收件人
@@ -216,7 +218,7 @@ exports.main = async (event, context) => {
   if (event.sendType == 4) {
     mail = {
       // 发件人
-      from: '2671468157 <2671468157@qq.com>',
+      from: '26******57 <26******57@qq.com>',
       // 主题
       subject: '[工单完成提醒]您上报的工单已处理完成了！',
       // 收件人
