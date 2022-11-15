@@ -16,8 +16,10 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
-    let userinfo = wx.getStorageSync("userInfo")
-    if(!userinfo){
+    let phone = wx.getStorageSync('phone');
+    let logo = wx.getStorageSync('logo');
+     
+    if(!phone && !logo){
       wx.showToast({
         title: '登录态失效，请先登录',
       })
@@ -26,8 +28,8 @@ Page({
       })    
     }else{
       this.setData({
-        userinfo
-      })
+        phone,logo
+       })
     this.data.info_id = options.info_id
    this.getDetail(this.data.info_id)
    this.getComment(this.data.info_id)
