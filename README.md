@@ -19,7 +19,7 @@
 
 本项目基于云开发，简单易用，逻辑主要是云数据库的增删查改，页面自写无模板，部分使用vant weapp小程序组件库、Color UI组件库。大家可用于学习或者二次开发，有什么不懂的地方可联系我。如果用于其他用途请注明一下原作者，谢谢大家。 
 <br/>
-![微信交流群](https://yzf.qq.com/fsna/kf-file/kf_pic/20221115/KFPIC_kfh5221fa29cfc019f_h5cded9881fc7d6fdfece5fb364b_WXIMAGE_53ae306932f742f68a7d70293e754971.png)
+![微信交流群](https://s1.ax1x.com/2022/11/21/zQlcSH.png)
 
 ## 四、搭建条件
 
@@ -124,7 +124,7 @@ aYuan
 备注：**“加入报修小程序团队”**
 <br/>
 微信交流群<br/>
-![微信交流群](https://yzf.qq.com/fsna/kf-file/kf_pic/20221115/KFPIC_kfh5221fa29cfc019f_h5cded9881fc7d6fdfece5fb364b_WXIMAGE_53ae306932f742f68a7d70293e754971.png)
+![微信交流群](https://s1.ax1x.com/2022/11/21/zQlcSH.png)
 
 ## 九、界面展示
 ![主页订单等页面](https://s1.ax1x.com/2022/03/25/qYh10I.jpg)
