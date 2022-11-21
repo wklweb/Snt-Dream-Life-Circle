@@ -126,6 +126,8 @@ aYuan
 微信交流群<br/>
 ![微信交流群](https://s1.ax1x.com/2022/11/21/zQlcSH.png)
 
+![赞赏](https://s1.ax1x.com/2022/11/21/zQ1GHP.jpg)
+
 ## 九、界面展示
 ![主页订单等页面](https://s1.ax1x.com/2022/03/25/qYh10I.jpg)
 ![个人中心登录](https://s1.ax1x.com/2022/03/25/qtP3bn.jpg)
