@@ -44,6 +44,7 @@ Page({
     })
   },
 
+
   onLoad: function(opstion) {
     const{
       id
