@@ -126,7 +126,7 @@ aYuan
 联系QQ：1973245308 <br/>
 联系邮箱：freeroot@163.com <br/>
 联系微信：FreeRoot200716 <br/>
-备注：**“加入报修小程序团队”**
+备注：**“加入报修小程序团队”** <br/>
 ![输入图片说明](miniprogram/images/cxyaxwechat.png)
 <br/>
 微信交流群<br/>
