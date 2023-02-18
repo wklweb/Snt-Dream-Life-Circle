@@ -118,7 +118,7 @@ aYuan
 1、新增导出报表<br/>
 2、新增打赏功能<br/>
 3、修复登录问题
-4、修复头像无法获取访问问题
+4、修复头像无法获取访问问题<br/>
 ![短信订阅](miniprogram/images/duanxindingyue.png)
 
 ## 八、加入我们
@@ -126,8 +126,8 @@ aYuan
 联系QQ：1973245308 <br/>
 联系邮箱：freeroot@163.com <br/>
 联系微信：FreeRoot200716 <br/>
-
 备注：**“加入报修小程序团队”**
+![输入图片说明](miniprogram/images/cxyaxwechat.png)
 <br/>
 微信交流群<br/>
 群超200人无法扫码进入，加我好友拉大家进群<br/>
