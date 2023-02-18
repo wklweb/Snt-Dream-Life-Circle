@@ -20,8 +20,9 @@
 本项目基于云开发，简单易用，逻辑主要是云数据库的增删查改，页面自写无模板，部分使用vant weapp小程序组件库、Color UI组件库。大家可用于学习或者二次开发，有什么不懂的地方可联系我。如果用于其他用途请注明一下原作者，谢谢大家。 
 <br/>
 
-群超200人无法扫码进入，加我好友拉大家进群
-![开发者微信](miniprogram/images/LOPFoV.png)
+群超200人无法扫码进入，加我好友拉大家进群<br/>
+
+![输入图片说明](miniprogram/images/cxyaxwechat.png)
 
 ## 四、搭建条件
 
@@ -71,7 +72,9 @@ wx.cloud.init({
 
 ** 自己不会或者不想部署，可以找我帮忙**
 <br/>
-![对公微信](https://s1.ax1x.com/2022/04/28/LOPFoV.png)
+群超200人无法扫码进入，加我好友拉大家进群<br/>
+
+![输入图片说明](miniprogram/images/cxyaxwechat.png)
 
 ## 使用说明
 
@@ -108,14 +111,15 @@ aYuan
 3、新增问题查询论坛，管理员可以上传一些小问题，不需要技术就可以修复的问题上传至论坛，用户使用的时候出现问题直接查询论坛<br/>
 4、新增定位获取位置（自动填写位置）<br/>
 5、新增管理员申请<br/>
-![短信](https://s1.ax1x.com/2022/07/24/jjaigf.png)
+
+![输入图片说明](miniprogram/images/duanxin.png)
 
 ### 3.1.0 版本
 1、新增导出报表<br/>
 2、新增打赏功能<br/>
 3、修复登录问题
 4、修复头像无法获取访问问题
-![短信订阅](https://s1.ax1x.com/2022/03/25/qtEang.png)
+![短信订阅](miniprogram/images/duanxindingyue.png)
 
 ## 八、加入我们
 
@@ -126,11 +130,13 @@ aYuan
 备注：**“加入报修小程序团队”**
 <br/>
 微信交流群<br/>
-![微信交流群](miniprogram/images/zQlcSH.png)
+群超200人无法扫码进入，加我好友拉大家进群<br/>
 
-![赞赏](https://s1.ax1x.com/2022/11/21/zQ1GHP.jpg)
+![输入图片说明](miniprogram/images/cxyaxwechat.png)
+
+![输入图片说明](miniprogram/images/dashang.png)
 
 ## 九、界面展示
-![主页订单等页面](https://s1.ax1x.com/2022/03/25/qYh10I.jpg)
-![个人中心登录](https://s1.ax1x.com/2022/03/25/qtP3bn.jpg)
-![管理员界面](https://s1.ax1x.com/2022/03/25/qtPDbR.jpg)
+![主页订单等页面](miniprogram/images/homepage.png)
+![个人中心登录](miniprogram/images/minepage.png)
+![管理员界面](miniprogram/images/adminpage.png)
