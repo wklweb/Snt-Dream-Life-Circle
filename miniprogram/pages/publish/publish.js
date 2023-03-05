@@ -130,9 +130,9 @@ Page({
   },
   /* 提交申报表 */
   inApplyData() {
-    wx.requestSubscribeMessage({
-      tmplIds: [this.data.configData.handle_notice]
-    })
+    // wx.requestSubscribeMessage({
+    //   tmplIds: [this.data.configData.handle_notice]
+    // })
     if(this.validate()) {
           wx.showLoading({
             title: '正在提交...',
@@ -220,7 +220,7 @@ Page({
             address: this.data.realaddress,
             desc: this.data.desc,
             phone: this.data.realPhone,
-            templateId: this.data.configData.handle_notice
+            // templateId: this.data.configData.handle_notice
           }
         }).then(res => {
           console.log(res);
