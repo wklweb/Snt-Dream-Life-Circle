@@ -16,7 +16,7 @@ exports.main = async(event, context) => {
     let dataCVS = event.fileName;
     //2，定义存储数据的
     let alldata = [];
-    let row = ['时间', '报修人姓名', '报修人电话', '维修地址', '问题描述', '报修类型', '处理状态','处理人姓名','处理人手机号','维修反馈',"普通维修次数","紧急维修次数"]; //表属性
+    let row = ['时间', '报修人部门', '维修地址', '问题描述', '报修类型', '处理状态','处理人部门','维修反馈',"普通维修次数","紧急维修次数"]; //表属性
     alldata.push(row);
 
     let level1 = [];
@@ -40,13 +40,11 @@ exports.main = async(event, context) => {
       let arr = [];
       arr.push(applydata[key].createTime);
       arr.push(applydata[key].name);
-      arr.push(applydata[key].phone);
       arr.push(applydata[key].address);
       arr.push(applydata[key].desc);
       arr.push(applydata[key].level);
       arr.push(applydata[key].status);
       arr.push(applydata[key].admin_name);
-      arr.push(applydata[key].admin_phone);
       arr.push(applydata[key].admin_tallText);
       arr.push(level1.length);
       arr.push(level2.length);

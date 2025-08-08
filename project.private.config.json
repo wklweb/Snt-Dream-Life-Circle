@@ -1,89 +1,25 @@
 {
   "setting": {
     "compileHotReLoad": true,
-    "urlCheck": false
+    "urlCheck": false,
+    "coverView": true,
+    "lazyloadPlaceholderEnable": false,
+    "skylineRenderEnable": false,
+    "preloadBackgroundData": false,
+    "autoAudits": false,
+    "useApiHook": true,
+    "useApiHostProcess": true,
+    "showShadowRootInWxmlPanel": true,
+    "useStaticServer": true,
+    "useLanDebug": false,
+    "showES6CompileOption": false,
+    "checkInvalidKey": true,
+    "ignoreDevUnusedFiles": true,
+    "bigPackageSizeSupport": false,
+    "useIsolateContext": true
   },
-  "condition": {
-    "miniprogram": {
-      "list": [
-        {
-          "name": "我的信息",
-          "pathName": "pages/mine/info/info",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "报修申报",
-          "pathName": "pages/publish/publish",
-          "query": "",
-          "scene": null
-        },
-        {
-          "name": "申报详情",
-          "pathName": "pages/detail/detail",
-          "query": "",
-          "scene": null
-        },
-        {
-          "name": "管理申报",
-          "pathName": "pages/admin/admin",
-          "query": "",
-          "scene": null
-        },
-        {
-          "name": "管理员审核",
-          "pathName": "pages/admin/admin",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "个人中心",
-          "pathName": "pages/mine/mine",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "关于我们",
-          "pathName": "pages/mine/about/about",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "生成报表",
-          "pathName": "pages/mine/exportExcel/exportExcel",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "资讯",
-          "pathName": "pages/news/news",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "申请管理员",
-          "pathName": "pages/mine/applyAdmin/applyAdmin",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        },
-        {
-          "name": "我的信息",
-          "pathName": "pages/mine/info/info",
-          "query": "",
-          "launchMode": "default",
-          "scene": null
-        }
-      ]
-    }
-  },
+  "condition": {},
   "description": "项目私有配置文件。此文件中的内容将覆盖 project.config.json 中的相同字段。项目的改动优先同步到此文件中。详见文档：https://developers.weixin.qq.com/miniprogram/dev/devtools/projectconfig.html",
   "projectname": "WeChatComputer-roomMaintenance-cxyax",
-  "libVersion": "2.25.2"
+  "libVersion": "3.8.12"
 }

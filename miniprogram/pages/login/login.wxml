@@ -1,19 +1,43 @@
 <view class='header'>
-  <image class='round' src='/images/logo.png' wx:if='{{show_phone}}'></image>
-  <image class='round' src='{{avatarUrl}}' hidden="{{show_phone}}"></image>
+  <image class='round' src='https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/logo.png'></image>
 </view>
 
 <view class='padding content'>
-  <view class="text-blod text-xl">获得你的手机号和头像以及昵称信息</view>
-  <text class="text-blod text-xl">请授权登录</text>
+  <view class="text-blod text-xl">欢迎使用色耐特生活圈</view>
+  <text class="text-blod text-xl">请确认登录</text>
 </view>
 
 <view class="padding flex flex-direction">
-  <button class="cu-btn bg-blue margin-tb-sm lg" openType="getPhoneNumber" wx:if='{{show_phone}}' bindgetphonenumber="getPhoneNumber">授权获取手机号</button>
-  <button class="cu-btn bg-blue margin-tb-sm lg" hidden="{{show_phone}}" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">授权获取头像</button>
-  <!-- <button class="cu-btn bg-blue margin-tb-sm lg"  hidden="{{show_phone}}" bindtap="getUserProfile">授权获取头像</button> -->
+  <button class="cu-btn bg-blue margin-tb-sm lg" bindtap="confirmLogin">确认登录</button>
   <button class="cu-btn  margin-tb-sm lg" bindtap="backToindex">取消</button>
 </view>
+
 <view style="position:fixed; bottom:10px; left:0px;text-align:center;width: 100%;">
-  <text bindtap='agree' class="  cuIcon-roundcheckfill text-{{is_agree?'green':'grey'}}"></text><text bindtap="showLaw" style="margin-left:10rpx">同意<text class="text-blue ">《用户条款》</text>和<text class="text-blue">《隐私策略》</text></text>
+  <text bindtap='agree' class="  cuIcon-roundcheckfill text-{{is_agree?'green':'grey'}}"></text>
+  <text bindtap="showLaw" style="margin-left:10rpx;color:#333;">
+    我已阅读并同意<text class="text-blue" style="text-decoration:none;">《用户服务协议》</text>和<text class="text-blue" style="text-decoration:none;">《隐私政策》</text>
+  </text>
+</view>
+
+<!-- 自定义弹窗 -->
+<view class="custom-modal" wx:if="{{showCustomModal}}">
+  <view class="modal-mask" bindtap="hideCustomModal"></view>
+  <view class="modal-content">
+    <view class="modal-header">
+      <text class="modal-title">用户服务协议和隐私政策</text>
+    </view>
+    <view class="modal-body">
+      <text class="modal-text">欢迎使用色耐特生活圈！</text>
+      <text class="modal-text">我们承诺：</text>
+      <text class="modal-text">• 不收集用户身份信息</text>
+      <text class="modal-text">• 仅用于提供维修服务</text>
+      <text class="modal-text">• 保护用户隐私安全</text>
+      <text class="modal-text">• 不会泄露个人信息</text>
+      <text class="modal-text">点击"同意"即表示您已阅读并同意以上条款。</text>
+    </view>
+    <view class="modal-footer">
+      <button class="modal-btn modal-btn-cancel" bindtap="hideCustomModal">取消</button>
+      <button class="modal-btn modal-btn-confirm" bindtap="agreeCustomModal">我已阅读并同意</button>
+    </view>
+  </view>
 </view>

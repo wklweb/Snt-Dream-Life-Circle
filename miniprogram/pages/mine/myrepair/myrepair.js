@@ -20,6 +20,15 @@ Page({
     loginOpenid:''
   },
   onShow: function () {
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
+    
     this.getApplyData();
   },
   onShareAppMessage: function () {

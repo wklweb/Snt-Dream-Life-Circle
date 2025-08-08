@@ -25,6 +25,8 @@ Page({
   },
 
   onLoad: function (options) {
+    // 移除登录限制，允许用户浏览功能
+    
     this.getOpenid();
     this.onShareMessage();
     this.getApplyData();
@@ -234,10 +236,30 @@ Page({
     })
   },
   //联系我们跳转
-  ContactusBtn(){
-    wx.navigateTo({
-      url: '/pages/sendContact/sendContact',
-    })
+  ContactusBtn() {
+    wx.showActionSheet({
+      itemList: ['电话联系', '微信联系'],
+      success: (res) => {
+        if (res.tapIndex === 0) {
+          // 电话联系
+          wx.makePhoneCall({
+            phoneNumber: '18211390293'
+          });
+        } else if (res.tapIndex === 1) {
+          // 微信联系
+          wx.setClipboardData({
+            data: 'no_love_2023',
+            success: () => {
+              wx.showToast({
+                title: '微信号已复制',
+                icon: 'success',
+                duration: 2000
+              });
+            }
+          });
+        }
+      }
+    });
   }
 })
 

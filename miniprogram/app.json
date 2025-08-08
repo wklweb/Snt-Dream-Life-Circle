@@ -14,11 +14,12 @@
     "pages/mine/about/about",
     "pages/mine/myrepair/myrepair",
     "pages/mine/applyAdmin/applyAdmin",
-    "pages/sendContact/sendContact",
-    "pages/news/news",
-    "pages/news/newsinfo",
-    "pages/news/infoDetail",
-    "pages/news/myinfoList"
+    "pages/canteen/canteen",
+    "pages/delivery/delivery",
+    "pages/deliveryHistory/deliveryHistory",
+    "pages/dormitory/dormitory",
+    "pages/electricity/electricity",
+    "pages/roomDetail/roomDetail"
   ],
   "requiredPrivateInfos": [
     "chooseAddress",
@@ -29,32 +30,40 @@
     "backgroundColor": "#F6F6F6",
     "backgroundTextStyle": "light",
     "navigationBarBackgroundColor": "#F6F6F6",
-    "navigationBarTitleText": "机房报修",
+    "navigationBarTitleText": "报修",
     "navigationBarTextStyle": "black"
   },
   "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
   "tabBar": {
     "color": "#a9b7b7",
     "selectedColor": "#6887e1",
-    "borderStyle": "black" ,
-    "list": [{
-      "selectedIconPath": "images/t2.png",
-      "iconPath": "images/t1.png",
-      "pagePath": "pages/index/index",
-      "text": "首页"
-    },
-    {
-      "selectedIconPath": "images/hot-active.png",
-      "iconPath": "images/hot.png",
-      "pagePath": "pages/news/news",
-      "text": "资讯"
-    },
-    {
-      "selectedIconPath": "images/t6.png",
-      "iconPath": "images/t5.png",
-      "pagePath": "pages/mine/mine",
-      "text": "个人中心"
-    }
+    "borderStyle": "black",
+    "list": [
+      {
+        "selectedIconPath": "images/t2.png",
+        "iconPath": "images/t1.png",
+        "pagePath": "pages/index/index",
+        "text": "报修"
+      },
+      {
+        "selectedIconPath": "images/hot-active.png",
+        "iconPath": "images/hot.png",
+        "pagePath": "pages/canteen/canteen",
+        "text": "食堂"
+      },
+      {
+        "selectedIconPath": "images/t6.png",
+        "iconPath": "images/t5.png",
+        "pagePath": "pages/dormitory/dormitory",
+        "text": "宿舍"
+      },
+      {
+        "selectedIconPath": "images/t6.png",
+        "iconPath": "images/t5.png",
+        "pagePath": "pages/mine/mine",
+        "text": "个人中心"
+      }
     ]
   }
 }

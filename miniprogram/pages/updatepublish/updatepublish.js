@@ -10,7 +10,6 @@ Page({
     level: '维修',
     levelIcon: icon.ordinary,
     realName:"",
-    realPhone:"",
     desc:"",
     configData:"",
     realaddress:"",
@@ -21,6 +20,8 @@ Page({
   },
 
   onLoad: function(opstion) {
+    // 移除登录限制，允许用户浏览功能
+    
     const{
       id
     }=opstion;
@@ -33,7 +34,6 @@ Page({
         this.setData({
           data: res.data[0],
           realName:res.data[0].name,
-          realPhone:res.data[0].phone,
           desc:res.data[0].desc,
           realaddress:res.data[0].address,
           realEmail:res.data[0].email,
@@ -55,13 +55,6 @@ Page({
   setName(e) {
     this.setData({
       realName: e.detail.value
-    })
-  },
-
-  /* 联系电话 */
-  setPhone(e) {
-    this.setData({
-      realPhone: e.detail.value
     })
   },
 
@@ -104,7 +97,6 @@ Page({
         db.collection('c_apply').doc(id).update({
           data: {
             name: this.data.realName.trim(),
-            phone: this.data.realPhone.trim(),
             desc: this.data.desc,
             level: this.data.level,
             address:this.address,
@@ -184,7 +176,6 @@ Page({
   },
   /* 申报表单验证 */
   validate() {
-    let cp = /[1][3,4,5,7,8][0-9]{9}$/;
    
     if (this.data.realName === ''  || !this.data.realName) {
       wx.showToast({
@@ -207,22 +198,6 @@ Page({
         title: '请添加故障图片',
         icon: 'error',
         duration: 1000
-      })
-      return false;
-    }
-    if (this.data.realPhone === ''  || !this.data.realPhone) {
-      wx.showToast({
-        title: '请填写手机号码',
-        icon: 'error',
-        duration: 500
-      })
-      return false;
-    }
-    if (!cp.test(this.data.realPhone)) {
-      wx.showToast({
-        title: '请填写正确手机号',
-        icon: 'error',
-        duration: 500
       })
       return false;
     }

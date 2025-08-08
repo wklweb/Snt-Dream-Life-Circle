@@ -6,7 +6,6 @@ Page({
   data: {
     level: '普通维修',
     realName:"",
-    realPhone:"",
     configData:"",
     realaddress:"",
     detail_postion: "",
@@ -46,6 +45,8 @@ Page({
 
 
   onLoad: function(opstion) {
+    // 移除登录限制，允许用户浏览功能
+    
     const{
       id
     }=opstion;
@@ -65,17 +66,12 @@ Page({
     this.getConfigData();
   },
   onShow:function(){
-    if (wx.getStorageSync('phone') == null || wx.getStorageSync('logo') == null) {
-      wx.navigateTo({
-        url: '/pages/login/login',
-      })
-    }
-    let realName = wx.getStorageSync("realName");
-    let realPhone = wx.getStorageSync('realPhone');
-    let realemail = wx.getStorageSync('realemail');
-    let logo = wx.getStorageSync('logo');
+    // 移除自动获取用户信息的检查
+    let realName = wx.getStorageSync("realName") || '';
+    let realemail = wx.getStorageSync('realemail') || '';
+    
     this.setData({
-      realName,realPhone,logo,realemail
+      realName,realemail
     })
   },
   /* 申报人 */
@@ -101,12 +97,7 @@ Page({
       realemail: e.detail.value
     })
   },
-  /* 联系电话 */
-  setPhone(e) {
-    this.setData({
-      realPhone: this.data.userinfo.phone
-    })
-  },
+
 
   /* 申报描述 */
   setDesc(e) {
@@ -143,7 +134,6 @@ Page({
                 userlogo:this.data.logo,
                 name: this.data.realName.trim(),
                 address:this.data.realaddress + this.data.detail_postion,
-                phone: this.data.realPhone.trim(),
                 email: this.data.realemail.trim(),
                 desc: this.data.desc,
                 imgs:this.data.img,
@@ -185,8 +175,8 @@ Page({
             wx.cloud.callFunction({
               name:"sendSms",
               data:{
-                //管理员手机号码
-                phoneNumberList:['+86'+item.phone],
+                //管理员邮箱
+                emailList:[item.email],
                 //短信类型：通知类
                 smsType:'Notification',
                 //云开发静态网址，云开发短信资源包调用无需配置此项
@@ -219,7 +209,6 @@ Page({
             sendEamil:item.email,
             address: this.data.realaddress,
             desc: this.data.desc,
-            phone: this.data.realPhone,
             // templateId: this.data.configData.handle_notice
           }
         }).then(res => {
@@ -279,7 +268,6 @@ Page({
   },
   /* 申报表单验证 */
   validate() {
-    let cp = /[1][3,4,5,7,8][0-9]{9}$/;
    
     if (this.data.realName === ''  || !this.data.realName) {
       wx.showToast({
@@ -300,22 +288,6 @@ Page({
     if (this.data.img.length <= 0) {
       wx.showToast({
         title: '请添加故障图片',
-        icon: 'error',
-        duration: 1000
-      })
-      return false;
-    }
-    if (this.data.realPhone === ''  || !this.data.realPhone) {
-      wx.showToast({
-        title: '请填写手机号码',
-        icon: 'error',
-        duration: 1000
-      })
-      return false;
-    }
-    if (!cp.test(this.data.realPhone)) {
-      wx.showToast({
-        title: '请填写正确手机号',
         icon: 'error',
         duration: 1000
       })

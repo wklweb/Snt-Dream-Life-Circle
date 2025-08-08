@@ -12,7 +12,7 @@
   <view class="giveMoneyArea">
     <view class="give_money_text">打赏金额</view>
     <view class="input_logo">
-      <image src="/images/money.png"></image>
+      <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/money.png"></image>
     </view>
     <input type="number" value="{{principal_money}}" class="give_money_input"/>
   </view>

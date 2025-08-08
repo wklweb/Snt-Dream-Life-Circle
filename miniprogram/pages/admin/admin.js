@@ -37,6 +37,8 @@ Page({
     })
   },
   onShow: function () {
+    // 移除登录限制，允许用户浏览功能
+    
     this.getApplyData();
     this.getConfigData();
   },
@@ -150,13 +152,11 @@ Page({
             })
 
             let name = wx.getStorageSync('realName');
-            let phone = wx.getStorageSync('realPhone');
             console.log(this.data.id,"点击的id")
             db.collection('c_apply').where({_id: e.currentTarget.dataset.id}).update({
               data: {
                 status: '处理中',
-                admin_name:name,
-                admin_phone:phone
+                admin_name:name
               }
             }).then(res => {
               console.log(res)
@@ -196,12 +196,10 @@ Page({
             })
 
             let name = wx.getStorageSync('realName');
-            let phone = wx.getStorageSync('realPhone');
             db.collection('c_apply').where({_id: this.data.id}).update({
               data: {
                 status: '已处理',
                 admin_name:name,
-                admin_phone:phone,
                 admin_tallText:this.data.adminTallText
               }
             }).then(res => {
@@ -244,15 +242,15 @@ Page({
         text = smsContent.user_remindText
       }
 
-      
-      if(smsContent.isopen){
-        db.collection('c_apply').where({_id: id}).get().then(res => {
-          console.log(res)
+      db.collection('c_apply').where({_id: id}).get().then(res=>{
+        console.log(res.data[0])
+        let applyData = res.data[0]
+        if(smsContent.isopen){
           wx.cloud.callFunction({
             name:"sendSms",
             data:{
-              //管理员手机号码
-              phoneNumberList:['+86'+res.data[0].phone],
+              //用户邮箱
+              emailList:[applyData.email],
               //短信类型：通知类
               smsType:'Notification',
               //云开发静态网址，云开发短信资源包调用无需配置此项
@@ -267,8 +265,8 @@ Page({
           }).then(res => {
             console.log(res);
           })
-        })
-      }
+        }
+      })
     })
   },
   //发送邮件通知

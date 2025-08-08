@@ -1,0 +1,8 @@
+{
+  "navigationBarTitleText": "历史送货单",
+  "navigationBarBackgroundColor": "#6887e1",
+  "navigationBarTextStyle": "white",
+  "backgroundColor": "#f5f5f5",
+  "enablePullDownRefresh": true,
+  "onReachBottomDistance": 50
+} 

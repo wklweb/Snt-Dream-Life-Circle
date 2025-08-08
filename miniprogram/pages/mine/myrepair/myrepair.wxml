@@ -5,7 +5,7 @@
 </view> -->
   <view wx:if="{{applyData == ''}}">
     <view class="warring_top">
-      <image src="/images/warringico.png" class="warringico"></image>
+      <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/warringico.png" class="warringico"></image>
       <view class="warring_text">
         抱歉，您并未发布任何报修
       </view>

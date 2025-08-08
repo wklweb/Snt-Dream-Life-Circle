@@ -250,6 +250,14 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
 
     //todo 当前的年月日 存入appdata   wxml  {{nowdata}}
     let enddate = moment('YYYY-MM-DD');

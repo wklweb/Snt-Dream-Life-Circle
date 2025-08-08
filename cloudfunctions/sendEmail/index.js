@@ -34,20 +34,7 @@ exports.main = async (event, context) => {
   console.log(event)
   // 创建一个邮件对象
   var mail = {};
-  //sendType 1为问题反馈  2为用户提交工单给管理员（所有管理员收到邮件） 3为管理员接单给用户反馈  4为管理员处理成功给用户反馈
-  if (event.sendType == 1) {
-    mail = {
-      // 发件人
-      from: '26******57 <26******57@qq.com>',
-      // 主题
-      subject: '[报修小程序来信]收到来自“' + event.shop_name + '”的宝贵意见/建议。',
-      // 收件人(尽量管理员邮箱)
-      to: '26******57@qq.com',
-      // 邮件内容，text或者html格式
-      // text: '该：'+event.shop_name+'先生/女士 电话为：'+event.shop_phone+'  他宝贵的意见/建议：'+event.shop_data +'  请及时与该群众联系！', //可以是链接，也可以是验证码
-
-    };
-  }
+  //sendType 2为用户提交工单给管理员（所有管理员收到邮件） 3为管理员接单给用户反馈  4为管理员处理成功给用户反馈
   /*
     为方便二次修改，没有把header和bottom压缩成一行
     可以压缩成一行，更加美观
@@ -92,7 +79,7 @@ exports.main = async (event, context) => {
   `;
   let bottom = `
     <p class="cTMail-content" style="line-height: 24px; margin: 6px 0px 0px; overflow-wrap: break-word; word-break: break-all;">
-      <span style="color: rgb(51, 51, 51); font-size: 14px;">如本邮件对您造成困扰，您可以在小程序中 “我的 —— 申请管理员权限 —— 退出管理员身份”
+      <span style="color: rgb(51, 51, 51); font-size: 14px;">如本邮件对您造成困扰，您可以在小程序中 "我的 —— 申请管理员权限 —— 退出管理员身份"
           <span style="font-weight: bold;">如您不是管理员，但收到了本邮件，请联系QQ：1973245308 微信：FreeRoot0716</span>
       </span>
     </p>
@@ -174,7 +161,7 @@ exports.main = async (event, context) => {
       // 发件人
       from: '26******57 <26******57@qq.com>',
       // 主题
-      subject: '[工单提醒]收到来自“' + event.name + '”的报修工单。',
+      subject: '[工单提醒]收到来自"' + event.name + '"的报修工单。',
       // 收件人
       to: event.sendEamil,
       // 邮件内容，text或者html格式
@@ -182,7 +169,7 @@ exports.main = async (event, context) => {
       html: header + `
           <p class="cTMail-content" style="line-height: 24px; margin: 6px 0px 0px; overflow-wrap: break-word; word-break: break-all;">
             <span style="color: rgb(51, 51, 51); font-size: 14px;">
-              报修人姓名：${event.name} <br/> 
+              报修人部门：${event.name} <br/> 
               报修人电话：${event.phone} <br/>   
               报修地址：${event.address} <br/> 
               请您尽快前往小程序处理该工单！
@@ -207,7 +194,7 @@ exports.main = async (event, context) => {
         </p>
         <p class="cTMail-content" style="line-height: 24px; margin: 6px 0px 0px; overflow-wrap: break-word; word-break: break-all;">
             <span style="color: rgb(51, 51, 51); font-size: 14px;">
-            工程师姓名：${event.admin_name} <br/> 
+            工程师部门：${event.admin_name} <br/> 
             工程师电话：${event.admin_phone} <br/>   
             您上报的工单已被工作人员接单了，请耐心等待工作人员联系您并上门处理~
             </span>
@@ -231,7 +218,7 @@ exports.main = async (event, context) => {
           </p>
           <p class="cTMail-content" style="line-height: 24px; margin: 6px 0px 0px; overflow-wrap: break-word; word-break: break-all;">
               <span style="color: rgb(51, 51, 51); font-size: 14px;">
-              工程师姓名：${event.admin_name} <br/> 
+              工程师部门：${event.admin_name} <br/> 
               工程师电话：${event.admin_phone} <br/>   
               您上报的工单已被工作人员接单了，请耐心等待工作人员联系您并上门处理~
               </span>

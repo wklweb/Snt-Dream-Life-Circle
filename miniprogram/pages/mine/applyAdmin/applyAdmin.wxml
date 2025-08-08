@@ -4,18 +4,6 @@
       <view class="title">Openid：</view>
       <input type="text" class="name input" disabled="disabled" value="{{openid}}" bindtap="stopset" placeholder="" />
     </view>
-    <view class="cu-form-group">
-      <view class="title">手机号码:</view>
-      <input type="phone" class="phone input" value="{{phone}}" disabled="disabled" maxlength="11" bindtap="stopset" placeholder="用于联系您" />
-      <view class="cu-capsule radius">
-        <view class="cu-tag bg-blue">
-          +86
-        </view>
-        <view class="cu-tag line-blue">
-          中国大陆
-        </view>
-      </view>
-    </view>
     <view class="cu-form-group margin-top">
       <view class="title">您的邮箱:</view>
       <input type="email" class="name input" bindinput="setEmail" placeholder="用于收到报修提醒" />
@@ -39,10 +27,6 @@
       <view class="cu-form-group margin-top">
         <view class="title">申请昵称：</view>
         <input disabled="disabled" value="{{item.name}}"></input>
-      </view>
-      <view class="cu-form-group margin-top">
-        <view class="title">申请手机号：</view>
-        <input disabled="disabled" value="{{item.phone}}"></input>
       </view>
       <view class="cu-form-group margin-top">
         <view class="title">申请邮箱：</view>

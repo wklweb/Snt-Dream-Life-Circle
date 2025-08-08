@@ -68,6 +68,15 @@ Page({
    * 生命周期函数--监听页面加载
    */
   onLoad: function (options) {
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
+    
     this.getData()
   },
 

@@ -1,0 +1,503 @@
+/* pages/roomDetail/roomDetail.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 20rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  background: #f39c12;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-icon, .export-icon {
+  font-size: 28rpx;
+  color: white;
+}
+
+.action-text {
+  font-size: 20rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 普通用户角色提示样式 */
+.user-role-tip {
+  display: flex;
+  align-items: center;
+  padding: 15rpx 25rpx;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 25rpx;
+  box-shadow: 0 4rpx 12rpx rgba(102, 126, 234, 0.3);
+}
+
+.role-text {
+  font-size: 24rpx;
+  color: white;
+  font-weight: 500;
+}
+
+/* 房间信息 */
+.room-info-section {
+  margin-bottom: 30rpx;
+}
+
+.room-info-card {
+  background: white;
+  border-radius: 20rpx;
+  padding: 30rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.room-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 25rpx;
+}
+
+.room-number {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.room-name {
+  font-size: 26rpx;
+  color: #666;
+  margin-left: 15rpx;
+}
+
+.room-stats {
+  display: flex;
+  justify-content: space-between;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.stat-value {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #f39c12;
+}
+
+/* 记录列表 */
+.records-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25rpx;
+  padding: 0 10rpx;
+}
+
+.records-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.record-item {
+  background: white;
+  border-radius: 16rpx;
+  padding: 25rpx;
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 1rpx solid rgba(0, 0, 0, 0.02);
+  position: relative;
+  overflow: hidden;
+}
+
+.record-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3rpx;
+  background: linear-gradient(90deg, #f39c12, #e67e22);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.record-item:hover::before {
+  opacity: 1;
+}
+
+.record-item:active {
+  transform: scale(0.98);
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.12);
+}
+
+.record-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.record-date {
+  font-size: 28rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.record-usage {
+  font-size: 28rpx;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #f39c12;
+}
+
+.record-content {
+  margin-bottom: 15rpx;
+  padding: 0 2rpx;
+}
+
+.record-remark {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 15rpx;
+  display: block;
+  padding: 12rpx 16rpx;
+  background: rgba(243, 156, 18, 0.05);
+  border-radius: 8rpx;
+  border-left: 3rpx solid #f39c12;
+}
+
+.record-images {
+  display: flex;
+  gap: 15rpx;
+  flex-wrap: wrap;
+}
+
+.record-image {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+  object-fit: cover;
+}
+
+.record-footer {
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 15rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.record-time {
+  font-size: 20rpx;
+  color: #999;
+}
+
+.record-actions {
+  display: flex;
+  gap: 10rpx;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  background: linear-gradient(135deg, #ff6b6b, #ff5252);
+  color: white;
+  border-radius: 50%;
+  font-size: 24rpx;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4rpx 12rpx rgba(255, 107, 107, 0.25);
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.delete-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+}
+
+.delete-btn:hover {
+  transform: translateY(-2rpx);
+  box-shadow: 0 6rpx 16rpx rgba(255, 107, 107, 0.35);
+}
+
+.delete-btn:active {
+  transform: scale(0.85);
+  box-shadow: 0 2rpx 8rpx rgba(255, 107, 107, 0.4);
+}
+
+.delete-btn:active::before {
+  left: 100%;
+}
+
+.delete-icon {
+  font-size: 29rpx;
+  z-index: 1;
+  position: relative;
+  filter: drop-shadow(0 2rpx 2rpx rgba(0, 0, 0, 0.1));
+}
+
+.delete-text {
+  display: none;
+}
+
+/* 弹窗样式 */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  border-radius: 20rpx;
+  width: 90%;
+  max-width: 600rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #999;
+  cursor: pointer;
+}
+
+.modal-body {
+  padding: 30rpx;
+}
+
+.form-group {
+  margin-bottom: 30rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 15rpx;
+  display: block;
+}
+
+.picker-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  background: #fafafa;
+}
+
+.picker-arrow {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.form-input {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: white;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: white;
+  min-height: 120rpx;
+  box-sizing: border-box;
+}
+
+.upload-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20rpx;
+}
+
+.upload-item {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.upload-image {
+  width: 100%;
+  height: 100%;
+  border-radius: 10rpx;
+  object-fit: cover;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 0rpx;
+  right: 0rpx;
+  width: 40rpx;
+  height: 40rpx;
+  background: #ff6b6b;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24rpx;
+  font-weight: bold;
+}
+
+.upload-btn {
+  width: 120rpx;
+  height: 120rpx;
+  border: 2rpx dashed #ddd;
+  border-radius: 10rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fafafa;
+}
+
+.upload-icon {
+  font-size: 40rpx;
+  color: #999;
+  margin-bottom: 8rpx;
+}
+
+.upload-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 30rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.btn-cancel, .btn-submit {
+  flex: 1;
+  padding: 25rpx;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  border: none;
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #666;
+}
+
+.btn-submit {
+  background: #f39c12;
+  color: white;
+}
+
+.btn-submit:active {
+  background: #e67e22;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .room-stats {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .stat-item {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  
+  .modal-content {
+    width: 95%;
+  }
+  
+  .header-actions {
+    gap: 15rpx;
+  }
+  
+  .action-text {
+    font-size: 18rpx;
+  }
+} 

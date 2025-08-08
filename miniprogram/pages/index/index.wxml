@@ -2,24 +2,25 @@
 <view id="maxView">
   <image src="https://s1.ax1x.com/2022/03/15/bvUvM4.gif" class="topimage"></image>
   <view class="addOrdersBtn" bindtap="toPublish">
-    <image src="/images/report.png" class="addlogo"></image>
-    发起工单
+    <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/report.png" class="addlogo"></image>
+    发起维修
   </view>
 
   <view class="orderData">
     <view class="center">
       <view class="mySendOrder" bindtap="toMyRepair">
-        <image src="/images/mysendorders.png"></image>
+        <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/mysendorders.png"></image>
         <span>我的工单</span>
       </view>
       <view class="myOrderOver" bindtap="toOverList">
-        <image src="/images/ordersover.png"></image>
+        <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/ordersover.png"></image>
         <span>已完成的</span>
       </view>
       <view class="adminShowOrder" bindtap="toAdmin">
-        <image src="/images/adminshowordeer.png"></image>
+        <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/adminshowordeer.png"></image>
         <span>待我处理</span>
       </view>
+      
     </view>
   </view>
 
@@ -27,7 +28,7 @@
     <view class="cu-bar bg-white">
       <view class="action">
         <text class="cuIcon-titles text-blue"></text>
-        <text class="text-xl text-bold">我的未处理报修（{{applyData.length}}条记录）</text>
+        <text class="text-xl text-bold">维修（{{applyData.length}}条记录）</text>
       </view>
     </view>
     <!-- <view class="orderlist_title">最近未处理报修</view> -->
@@ -70,7 +71,7 @@
   <!-- 悬浮客服按钮 -->
   <view class="fenxiang">
     <button class="button-row" id="ContactusBtn" bindtap="ContactusBtn" type="primary" class="contactusBtn">
-      <image src="/images/ContactusBtn.png" style="margin:15rpx -20rpx;"></image>
+      <image src="https://snt-buckets.oss-cn-shenzhen.aliyuncs.com/images/images/ContactusBtn.png" style="margin:15rpx -20rpx;"></image>
     </button>
   </view>
 

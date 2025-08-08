@@ -27,13 +27,13 @@ Page({
    /* 一键复制 */
    callApplyWechat() {
     wx.setClipboardData({
-      data: "FreeRoot200716",
+      data: "no_love_2023",
     })
   },
    /* 一键联系 */
   makePhone() {
     wx.makePhoneCall({
-			phoneNumber: '18754026672'
+			phoneNumber: '18211390293'
 		})
   },
 
@@ -55,6 +55,15 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow: function () {
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
+    
     this.getConfigData();
   },
 

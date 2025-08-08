@@ -315,42 +315,32 @@ Page({
   onShow: function() {
     this.getOpenid()
     this.getData();
-    let phone = wx.getStorageSync('phone');
-    let logo = wx.getStorageSync('logo');
-
-      if(phone == "" || logo == ""){
-        this.gologin(); 
-      }else{
-        let name = wx.getStorageSync("realName");
-        let phone = wx.getStorageSync("realPhone");
-        let email = wx.getStorageSync("realemail");
-        if((name == null || name == '') || (phone == null || phone == '') || (email == null || email == '')){
-        wx.showModal({
-          title:'温馨提示',
-          content: '请补全您的姓名、邮箱、手机号，以便于以后的报修',
-          showCancel:false,
-          success:res=>{
-            this.gotoInfoPage();
-          }
+    
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
+    
+    var self = this
+    const updateManager = wx.getUpdateManager()
+    updateManager.onCheckForUpdate(function (res) {
+      console.log("版本是否更新:" + res.hasUpdate)
+      if (res.hasUpdate) {
+        self.setData({
+          needUpdate: '有新版本可更新'
+        })
+      } else {
+        let version = accountInfo.miniProgram
+        console.log("版本摘要:" + version)
+        self.setData({
+          needUpdate: version.version
         })
       }
-      }
-      var self = this
-      const updateManager = wx.getUpdateManager()
-      updateManager.onCheckForUpdate(function (res) {
-        console.log("版本是否更新:" + res.hasUpdate)
-        if (res.hasUpdate) {
-          self.setData({
-            needUpdate: '有新版本可更新'
-          })
-        } else {
-          let version = accountInfo.miniProgram
-          console.log("版本摘要:" + version)
-          self.setData({
-            needUpdate: version.version
-          })
-        }
-      })
+    })
   },
 
   /**

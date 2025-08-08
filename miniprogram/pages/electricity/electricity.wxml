@@ -1,0 +1,238 @@
+<!--pages/electricity/electricity.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">电费统计</text>
+    <view class="header-actions" wx:if="{{isAdmin}}">
+      <view class="action-item" bindtap="showAddRoomForm">
+        <view class="action-icon">
+          <text class="add-icon">➕</text>
+        </view>
+        <text class="action-text">添加房间</text>
+      </view>
+      <view class="action-item" bindtap="showInputForm">
+        <view class="action-icon">
+          <text class="input-icon">📝</text>
+        </view>
+        <text class="action-text">输入数据</text>
+      </view>
+      <view class="action-item" bindtap="exportData">
+        <view class="action-icon">
+          <text class="export-icon">📊</text>
+        </view>
+        <text class="action-text">导出</text>
+      </view>
+    </view>
+    <!-- 普通用户显示提示 -->
+    <view class="header-actions" wx:else>
+      <view class="user-role-tip">
+        <text class="role-text">{{userRole}} - 仅可阅览数据</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="overview-section">
+    <view class="overview-card">
+      <view class="overview-item">
+        <text class="overview-label">总房间数</text>
+        <text class="overview-value">{{totalRooms}}</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-label">本月总用电</text>
+        <text class="overview-value">{{totalUsage}} kWh</text>
+      </view>
+      <view class="overview-item">
+        <text class="overview-label">平均用电</text>
+        <text class="overview-value">{{averageUsage}} kWh</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 房间列表 -->
+  <view class="rooms-section">
+    <view class="section-title">房间用电详情</view>
+    <view class="rooms-grid">
+      <view 
+        wx:for="{{rooms}}" 
+        wx:key="roomNumber"
+        class="room-item"
+      >
+        <view class="room-header">
+          <text class="room-number">{{item.roomNumber}}</text>
+          <text class="room-name" wx:if="{{item.roomName}}">{{item.roomName}}</text>
+          <view class="room-actions" wx:if="{{isAdmin}}">
+            <view class="room-detail-btn" bindtap="goToRoomDetail" data-room="{{item}}">
+              <text class="detail-icon">查看</text>
+            </view>
+            <view class="room-delete-btn" bindtap="deleteRoom" data-room="{{item}}" data-index="{{index}}">
+              <text class="delete-icon">删除</text>
+            </view>
+          </view>
+          <view class="room-actions" wx:else>
+            <view class="room-detail-btn" bindtap="goToRoomDetail" data-room="{{item}}">
+              <text class="detail-icon">查看</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="room-content" bindtap="goToRoomDetail" data-room="{{item}}">
+          <view class="usage-info">
+            <view class="usage-item">
+              <text class="usage-label">最新用电</text>
+              <text class="usage-value">{{item.latestUsage}} kWh</text>
+            </view>
+            <view class="usage-item">
+              <text class="usage-label">记录数量</text>
+              <text class="usage-value">{{item.recordCount}} 条</text>
+            </view>
+          </view>
+        </view>
+        
+        <view class="room-footer">
+          <text class="last-update">更新时间：{{item.lastUpdate}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+
+
+  <!-- 添加房间弹窗 -->
+  <view class="modal-overlay" wx:if="{{showAddRoomModal}}" bindtap="hideAddRoomForm">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">添加新房间</text>
+        <text class="modal-close" bindtap="hideAddRoomForm">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 房间号输入 -->
+        <view class="form-group">
+          <text class="form-label">房间号 *</text>
+          <input 
+            class="form-input" 
+            type="text" 
+            placeholder="请输入房间号"
+            value="{{addRoomData.roomNumber}}"
+            bindinput="onAddRoomInputChange"
+            data-field="roomNumber"
+          />
+        </view>
+
+        <!-- 房间名称输入 -->
+        <view class="form-group">
+          <text class="form-label">房间名称</text>
+          <input 
+            class="form-input" 
+            type="text" 
+            placeholder="请输入房间名称（可选）"
+            value="{{addRoomData.roomName}}"
+            bindinput="onAddRoomInputChange"
+            data-field="roomName"
+          />
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="hideAddRoomForm">取消</button>
+        <button class="btn-submit" bindtap="submitAddRoom">添加</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 数据输入弹窗 -->
+  <view class="modal-overlay" wx:if="{{showInputModal}}" bindtap="hideInputForm">
+    <view class="modal-content" catchtap="stopPropagation">
+      <view class="modal-header">
+        <text class="modal-title">输入用电数据</text>
+        <text class="modal-close" bindtap="hideInputForm">×</text>
+      </view>
+      
+      <view class="modal-body">
+        <!-- 房间选择 -->
+        <view class="form-group">
+          <text class="form-label">选择房间</text>
+          <picker 
+            mode="selector" 
+            range="{{roomNumbers}}" 
+            value="{{selectedRoomIndex}}"
+            bindchange="onRoomChange"
+          >
+            <view class="picker-item">
+              <text>{{selectedRoomNumber}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 月份选择 -->
+        <view class="form-group">
+          <text class="form-label">用电月份</text>
+          <picker 
+            mode="date" 
+            fields="month"
+            value="{{inputData.date}}"
+            bindchange="onDateChange"
+          >
+            <view class="picker-item">
+              <text>{{inputData.date || '请选择月份'}}</text>
+              <text class="picker-arrow">▼</text>
+            </view>
+          </picker>
+        </view>
+
+        <!-- 用电数据输入 -->
+        <view class="form-group">
+          <text class="form-label">用电量 (kWh)</text>
+          <input 
+            class="form-input" 
+            type="number" 
+            placeholder="请输入用电量"
+            value="{{inputData.usage}}"
+            bindinput="onInputChange"
+            data-field="usage"
+          />
+        </view>
+
+        <!-- 图片上传 -->
+        <view class="form-group">
+          <text class="form-label">佐证图片</text>
+          <view class="upload-section">
+            <view class="upload-item" wx:for="{{uploadImages}}" wx:key="index">
+              <image 
+                class="upload-image" 
+                src="{{item}}" 
+                mode="aspectFill"
+                bindtap="previewUploadImage"
+                data-url="{{item}}"
+              ></image>
+              <text class="delete-btn" bindtap="deleteUploadImage" data-index="{{index}}">×</text>
+            </view>
+            <view class="upload-btn" bindtap="chooseImage" wx:if="{{uploadImages.length < 3}}">
+              <text class="upload-icon">+</text>
+              <text class="upload-text">添加图片</text>
+            </view>
+          </view>
+        </view>
+
+        <!-- 备注 -->
+        <view class="form-group">
+          <text class="form-label">备注</text>
+          <textarea 
+            class="form-textarea" 
+            placeholder="请输入备注信息"
+            value="{{inputData.remark}}"
+            bindinput="onInputChange"
+            data-field="remark"
+          ></textarea>
+        </view>
+      </view>
+
+      <view class="modal-footer">
+        <button class="btn-cancel" bindtap="hideInputForm">取消</button>
+        <button class="btn-submit" bindtap="submitInputData">保存</button>
+      </view>
+    </view>
+  </view>
+</view> 

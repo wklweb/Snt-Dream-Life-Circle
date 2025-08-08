@@ -7,6 +7,8 @@ Page({
   },
   
   onLoad: function (options) {
+    // 移除登录限制，允许用户浏览功能
+    
     const {
       id,
       admin

@@ -1,0 +1,393 @@
+/* pages/delivery/delivery.wxss */
+.container {
+  padding: 20rpx;
+  background-color: #f5f5f5;
+  min-height: 100vh;
+}
+
+/* 页面标题 */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  margin-bottom: 30rpx;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-actions {
+  display: flex;
+  gap: 30rpx;
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.action-icon {
+  width: 60rpx;
+  height: 60rpx;
+  background: #6887e1;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-icon, .history-icon {
+  font-size: 28rpx;
+  color: white;
+}
+
+.action-text {
+  font-size: 22rpx;
+  color: #333;
+  font-weight: 500;
+}
+
+/* 送货单基本信息 */
+.delivery-info {
+  background: white;
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin-bottom: 25rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.info-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 15rpx;
+  align-items: center;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.label {
+  font-size: 28rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+.value {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+/* 区块样式 */
+.section {
+  background: white;
+  border-radius: 20rpx;
+  padding: 25rpx;
+  margin-bottom: 25rpx;
+  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 25rpx;
+  border-bottom: 2rpx solid #f0f0f0;
+  padding-bottom: 15rpx;
+}
+
+/* 表单样式 */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 25rpx;
+  width: 100%;
+}
+
+.form-row {
+  display: flex;
+  gap: 20rpx;
+  align-items: stretch;
+  width: 100%;
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  width: 100%;
+}
+
+.form-item-half {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+  width: 100%;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #333;
+  font-weight: 500;
+  margin-bottom: 8rpx;
+  line-height: 1.4;
+  display: block;
+}
+
+.form-input {
+  padding-left: 24px;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+  background: #fafafa;
+  transition: all 0.3s ease;
+  line-height: 1.4;
+  min-height: 80rpx;
+  box-sizing: border-box;
+  color: #333;
+  width: 100%;
+  text-align: left;
+
+  display: block;
+  word-wrap: break-word;
+  word-break: break-all;
+  resize: none;
+  overflow: hidden;
+}
+
+.form-input:focus {
+  border-color: #6887e1;
+  background: white;
+  box-shadow: 0 0 0 2rpx rgba(104, 135, 225, 0.1);
+  outline: none;
+}
+
+.form-input:active {
+  border-color: #6887e1;
+  background: white;
+}
+
+.form-input:focus::placeholder {
+  color: #ccc;
+  opacity: 0.7;
+}
+
+.form-input::placeholder {
+  color: #999;
+  font-size: 28rpx;
+  line-height: 1.4;
+  opacity: 1;
+}
+
+.total-price {
+  background: #f8f9fa !important;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* 添加按钮 */
+.add-btn-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20rpx;
+}
+
+.add-btn {
+  width: 100%;
+  padding: 25rpx;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10rpx;
+}
+
+.add-icon {
+  font-size: 28rpx;
+}
+
+.add-text {
+  font-size: 28rpx;
+  font-weight: bold;
+}
+
+.add-btn:active {
+  background: #5a75d1;
+}
+
+/* 菜品列表 */
+.food-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.food-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25rpx;
+  background: #f8f9fa;
+  border-radius: 15rpx;
+  border-left: 6rpx solid #6887e1;
+}
+
+.food-info {
+  flex: 1;
+}
+
+.food-name {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 10rpx;
+}
+
+.food-details {
+  display: flex;
+  gap: 30rpx;
+  font-size: 24rpx;
+  color: #666;
+}
+
+.food-total {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 15rpx;
+}
+
+.total-price {
+  font-size: 28rpx;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+.delete-btn {
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8rpx;
+  padding: 8rpx 16rpx;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  gap: 5rpx;
+  min-width: auto;
+}
+
+.delete-icon {
+  font-size: 20rpx;
+}
+
+.delete-text {
+  font-size: 22rpx;
+}
+
+.delete-btn:active {
+  background: #e55a5a;
+}
+
+/* 总金额 */
+.total-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 30rpx 0;
+  border-top: 2rpx solid #f0f0f0;
+  margin-top: 30rpx;
+}
+
+.total-label {
+  font-size: 32rpx;
+  color: #333;
+  font-weight: bold;
+}
+
+.total-amount {
+  font-size: 36rpx;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* 提交按钮 */
+.submit-section {
+  margin-top: 40rpx;
+  padding: 0 20rpx;
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 30rpx;
+  border-radius: 15rpx;
+  font-size: 32rpx;
+  font-weight: bold;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15rpx;
+}
+
+.submit-icon {
+  font-size: 36rpx;
+}
+
+.submit-text {
+  font-size: 32rpx;
+  font-weight: bold;
+}
+
+.submit-btn.active {
+  background: #6887e1;
+  color: white;
+}
+
+.submit-btn.active:active {
+  background: #5a75d1;
+  transform: scale(0.98);
+}
+
+.submit-btn.disabled {
+  background: #cccccc;
+  color: #999;
+}
+
+/* 响应式设计 */
+@media (max-width: 750rpx) {
+  .container {
+    padding: 15rpx;
+  }
+  
+  .section {
+    padding: 20rpx;
+  }
+  
+  .form-row {
+    flex-direction: column;
+    gap: 20rpx;
+  }
+  
+  .food-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20rpx;
+  }
+  
+  .food-total {
+    align-items: flex-start;
+  }
+}

@@ -10,7 +10,6 @@ Page({
   data: {
     openid: "",
     email: "",
-    phone: "",
     name: "",
     adminList: [],
     isDevAdmin:false,
@@ -40,13 +39,20 @@ Page({
    * 生命周期函数--监听页面显示
    */
   onShow() {
+    // 检查用户是否已同意协议
+    let isAgreed = wx.getStorageSync('isAgreed') || false;
+    if (!isAgreed) {
+      wx.navigateTo({
+        url: '/pages/login/login',
+      })
+      return;
+    }
+    
     let openid = wx.getStorageSync('openid')
     let name = wx.getStorageSync('realName')
-    let phone = wx.getStorageSync('realPhone')
     this.setData({
       openid,
-      name,
-      phone
+      name
     })
     this.getUserRole()
     this.getDevAdmin()
@@ -122,7 +128,6 @@ Page({
         data: {
           name: this.data.name,
           email: this.data.email,
-          phone: this.data.phone,
           openid: this.data.openid,
           role: "超级管理员",
           using: false,

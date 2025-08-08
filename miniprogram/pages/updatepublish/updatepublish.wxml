@@ -10,7 +10,7 @@
   </view>
   <view class="decare-input-item">
     <text class="itemtext">申报人(必填)：</text>
-    <input type="text" class="iteminput" maxlength="8" placeholder="请输入姓名" bindinput="setName" value="{{realName}}" />
+    <input type="text" class="iteminput" maxlength="8" placeholder="请输入部门" bindinput="setName" value="{{realName}}" />
   </view>
   <view class="line"></view>
 
@@ -19,11 +19,6 @@
     <view>
       <input class="iteminput" bindinput="setAddress" placeholder="请输入故障地点" value="{{realaddress}}"></input>
     </view>
-  </view>
-  <view class="line"></view>
-  <view class="decare-input-item">
-    <text class="itemtext">联系电话(必填)：</text>
-    <input class="iteminput" type="number" bindinput="setPhone" disabled="disabled" maxlength="11" placeholder="请输入手机号" value="{{realPhone}}"></input>
   </view>
   <view class="line"></view>
   <view class="decare-input-item">

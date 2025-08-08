@@ -1,0 +1,17 @@
+{
+  "_id": "auto",
+  "roomNumber": "string",
+  "roomName": "string",
+  "usageRecords": [
+    {
+      "date": "string",
+      "usage": "number",
+      "remark": "string",
+      "images": ["string"],
+      "createTime": "date"
+    }
+  ],
+  "status": "string",
+  "createTime": "date",
+  "updateTime": "date"
+} 

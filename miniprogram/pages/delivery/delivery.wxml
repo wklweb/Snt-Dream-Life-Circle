@@ -1,0 +1,156 @@
+<!--pages/delivery/delivery.wxml-->
+<view class="container">
+  <!-- 页面标题 -->
+  <view class="header">
+    <text class="title">供应商送货单</text>
+    <view class="header-actions">
+      <view class="action-item" bindtap="previewDelivery">
+        <view class="action-icon">
+          <text class="preview-icon">👁️</text>
+        </view>
+        <text class="action-text">预览</text>
+      </view>
+      <view class="action-item" bindtap="goToHistory">
+        <view class="action-icon">
+          <text class="history-icon">📋</text>
+        </view>
+        <text class="action-text">历史</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 送货单基本信息 -->
+  <view class="delivery-info">
+    <view class="info-item">
+      <text class="label">送货单号：</text>
+      <text class="value">{{deliveryInfo.deliveryNo}}</text>
+    </view>
+    <view class="info-item">
+      <text class="label">日期：</text>
+      <text class="value">{{deliveryInfo.date}}</text>
+    </view>
+  </view>
+
+  <!-- 供应商信息 -->
+  <view class="section">
+    <view class="section-title">供应商信息</view>
+    <view class="form-group">
+      <view class="form-item">
+        <text class="form-label">供应商名称 *</text>
+        <input 
+          class="form-input" 
+          placeholder="请输入供应商名称"
+          value="{{supplierInfo.name}}"
+          bindinput="inputSupplierInfo"
+          data-field="name"
+        />
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加菜品 -->
+  <view class="section">
+    <view class="section-title">添加菜品</view>
+    <view class="form-group">
+      <view class="form-row">
+        <view class="form-item-half">
+          <text class="form-label">菜品名称 *</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入菜品名称"
+            value="{{currentFood.name}}"
+            bindinput="inputFoodInfo"
+            data-field="name"
+          />
+        </view>
+        <view class="form-item-half">
+          <text class="form-label">重量(kg) *</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入重量"
+            value="{{currentFood.weight}}"
+            bindinput="inputFoodInfo"
+            data-field="weight"
+            type="digit"
+          />
+        </view>
+      </view>
+      <view class="form-row">
+        <view class="form-item-half">
+          <text class="form-label">单价(元/kg) *</text>
+          <input 
+            class="form-input" 
+            placeholder="请输入单价"
+            value="{{currentFood.unitPrice}}"
+            bindinput="inputFoodInfo"
+            data-field="unitPrice"
+            type="digit"
+          />
+        </view>
+        <view class="form-item-half">
+          <text class="form-label">小计(元)</text>
+          <input 
+            class="form-input total-price" 
+            value="{{currentFood.totalPrice}}"
+            disabled="true"
+          />
+        </view>
+      </view>
+      <view class="add-btn-container">
+        <button class="add-btn" bindtap="addFood">
+          <text class="add-icon">➕</text>
+          <text class="add-text">添加菜品</text>
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 菜品列表 -->
+  <view class="section" wx:if="{{foodList.length > 0}}">
+    <view class="section-title">菜品清单</view>
+    <view class="food-list">
+      <view 
+        wx:for="{{foodList}}" 
+        wx:key="id"
+        class="food-item"
+      >
+        <view class="food-info">
+          <view class="food-name">{{item.name}}</view>
+          <view class="food-details">
+            <text>重量：{{item.weight}}kg</text>
+            <text>单价：¥{{item.unitPrice}}/kg</text>
+          </view>
+        </view>
+        <view class="food-total">
+          <text class="total-price">¥{{item.totalPrice}}</text>
+          <button 
+            class="delete-btn"
+            bindtap="deleteFood"
+            data-index="{{index}}"
+          >
+            <text class="delete-icon">🗑️</text>
+            <text class="delete-text">删除</text>
+          </button>
+        </view>
+      </view>
+    </view>
+    
+    <!-- 总金额 -->
+    <view class="total-section">
+      <text class="total-label">总金额：</text>
+      <text class="total-amount">¥{{totalAmount}}</text>
+    </view>
+  </view>
+
+  <!-- 提交按钮 -->
+  <view class="submit-section">
+    <button 
+      class="submit-btn {{formValid ? 'active' : 'disabled'}}"
+      bindtap="submitDelivery"
+      disabled="{{!formValid}}"
+    >
+      <text class="submit-icon">📋</text>
+      <text class="submit-text">提交送货单</text>
+    </button>
+  </view>
+</view> 
